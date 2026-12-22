@@ -13,7 +13,16 @@
     return;
   }
   if (platform === "tidio") load("https://code.tidio.co/" + c.publicKey + ".js");
-  if (platform === "botpress") load(c.injectUrl, function () { load(c.configUrl); });
+  if (platform === "botpress") {
+    var css = document.createElement("link");
+    css.rel = "stylesheet"; css.href = c.baseUrl + "/edge/webchat.css";
+    document.head.appendChild(css);
+    load(c.baseUrl + "/edge/webchat.js", function () {
+      fetch(c.baseUrl + "/edge/bots/" + c.botId + "/config").then(function (r) { return r.json(); }).then(function (r) {
+        VdkEdgeWebchat.mount(Object.assign({}, r.webchat, { mode: "bubble", baseUrl: c.baseUrl, botId: c.botId }));
+      }).catch(function () { status.textContent = "Chat failed to start."; });
+    });
+  }
   if (platform === "landbot") load("https://static.landbot.io/landbot-3/landbot-3.0.0.js", function () {
     window.myLandbot = new Landbot.Livechat({ configUrl: c.configUrl });
   });
