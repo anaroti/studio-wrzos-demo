@@ -14,10 +14,6 @@
   }
   if (platform === "tidio") load("https://code.tidio.co/" + c.publicKey + ".js");
   if (platform === "botpress") load(c.injectUrl, function () { load(c.configUrl); });
-  if (platform === "crisp") {
-    window.$crisp = []; window.CRISP_WEBSITE_ID = c.websiteId;
-    load("https://client.crisp.chat/l.js");
-  }
   if (platform === "landbot") load("https://static.landbot.io/landbot-3/landbot-3.0.0.js", function () {
     window.myLandbot = new Landbot.Livechat({ configUrl: c.configUrl });
   });
